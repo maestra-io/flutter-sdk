@@ -3,6 +3,7 @@
 * The package is published as `maestra_ios`; the iOS plugin is `MaestraIosPlugin` and the app delegate base class is `MaestraFlutterAppDelegate`.
 * Upgrade native iOS SDK dependency to v3.0.0: the `https://github.com/maestra-io/ios-sdk` Swift package or the `Maestra` and `MaestraNotifications` pods.
 * iOS 15.0 or later is required.
+* Dart 3.0 (Flutter 3.10) or later is required.
 
 ## 2.16.0
 
