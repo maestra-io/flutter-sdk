@@ -26,7 +26,7 @@ Under `UIApplicationSceneManifest` two `AppDelegate` callbacks the Maestra SDK
 previously relied on stop working as before:
 
 - `application(_:didFinishLaunchingWithOptions:)` still fires, but
-  `launchOptions` is `nil`, so `Mindbox.shared.track(.launch(launchOptions))`
+  `launchOptions` is `nil`, so `Maestra.shared.track(.launch(launchOptions))`
   tracks nothing useful.
 - `application(_:continue:restorationHandler:)` is never invoked — universal
   links arrive in `scene(_:continue:)` instead.
@@ -38,7 +38,7 @@ forward them from your scene delegate.
 
 - **Flutter ≥ 3.41** — required for `FlutterImplicitEngineDelegate` on the
   app side (see the Flutter guide above).
-- iOS deployment target ≥ 13.0.
+- iOS deployment target ≥ 15.0 (the Maestra iOS SDK minimum).
 
 ## What to add in your scene delegate
 
@@ -52,7 +52,7 @@ override func scene(
     willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
 ) {
-    Mindbox.shared.track(.launchScene(connectionOptions))
+    Maestra.shared.track(.launchScene(connectionOptions))
     super.scene(scene, willConnectTo: session, options: connectionOptions)
 }
 
@@ -60,14 +60,14 @@ override func scene(
     _ scene: UIScene,
     continue userActivity: NSUserActivity
 ) {
-    Mindbox.shared.track(.universalLink(userActivity))
+    Maestra.shared.track(.universalLink(userActivity))
     super.scene(scene, continue: userActivity)
 }
 ```
 
-That replaces, respectively, `Mindbox.shared.track(.launch(launchOptions))`
+That replaces, respectively, `Maestra.shared.track(.launch(launchOptions))`
 in `application(_:didFinishLaunchingWithOptions:)` and
-`Mindbox.shared.track(.universalLink(userActivity))` in
+`Maestra.shared.track(.universalLink(userActivity))` in
 `application(_:continue:restorationHandler:)`.
 
 You may keep both AppDelegate-side and SceneDelegate-side calls — in scene
@@ -78,27 +78,27 @@ do not produce duplicate events.
 ## What stays unchanged in your AppDelegate
 
 Even after the scene migration you keep all of the following on your
-`AppDelegate` (typically a subclass of `MindboxFlutterAppDelegate`):
+`AppDelegate` (typically a subclass of `MaestraFlutterAppDelegate`):
 
-- `Mindbox.shared.apnsTokenUpdate(deviceToken:)` in
+- `Maestra.shared.apnsTokenUpdate(deviceToken:)` in
   `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`.
-- `Mindbox.shared.pushClicked(response:)` and
-  `Mindbox.shared.track(.push(response))` in your
+- `Maestra.shared.pushClicked(response:)` and
+  `Maestra.shared.track(.push(response))` in your
   `UNUserNotificationCenterDelegate` methods.
-- `Mindbox.shared.registerBGTasks()`.
+- `Maestra.shared.registerBGTasks()`.
 - Notification permission requests.
 
 `UNUserNotificationCenterDelegate` is a process-global API and is not
 affected by scene mode, so push handling needs no changes.
 
-`MindboxFlutterAppDelegate` itself is scene-safe — it does not touch
+`MaestraFlutterAppDelegate` itself is scene-safe — it does not touch
 `window` or `rootViewController` — and continues to work as a base class
 unchanged.
 
 ## Notification Service / Content Extensions
 
-`MindboxNotificationServiceExtension` and
-`MindboxNotificationContentExtension` are extension processes and have
+`MaestraNotificationServiceExtension` and
+`MaestraNotificationContentExtension` are extension processes and have
 nothing to do with the host app's scene flow. They need no changes.
 
 ## Reference implementation

@@ -1,12 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="cloud.mindbox.flutter_example">
+    package="io.maestra.example.flutter">
 
     <application
         android:label="Maestra SDK Example"
         android:name=".MainApplication"
         android:icon="@mipmap/ic_launcher">
 
-        <service android:name=".MindboxFirebaseMessagingService" android:exported="false">
+        <service android:name=".MaestraFirebaseMessagingService" android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>

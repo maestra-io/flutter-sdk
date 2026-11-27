@@ -1,6 +1,6 @@
 import UIKit
 import Flutter
-import Mindbox
+import Maestra
 
 // Sample SceneDelegate forwarding scene events to Maestra.
 // `FlutterSceneDelegate` itself requires Flutter >= 3.35; this example app
@@ -16,7 +16,7 @@ class SceneDelegate: FlutterSceneDelegate {
         willConnectTo session: UISceneSession,
         options connectionOptions: UIScene.ConnectionOptions
     ) {
-        Mindbox.shared.track(.launchScene(connectionOptions))
+        Maestra.shared.track(.launchScene(connectionOptions))
         super.scene(scene, willConnectTo: session, options: connectionOptions)
     }
 
@@ -24,7 +24,7 @@ class SceneDelegate: FlutterSceneDelegate {
         _ scene: UIScene,
         continue userActivity: NSUserActivity
     ) {
-        Mindbox.shared.track(.universalLink(userActivity))
+        Maestra.shared.track(.universalLink(userActivity))
         super.scene(scene, continue: userActivity)
     }
 }

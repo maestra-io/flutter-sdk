@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_example/assets/MBColors.dart';
-import 'package:flutter_example/view/notification_center_page/widgets/mindbox_list_item_card.dart';
+import 'package:flutter_example/view/notification_center_page/widgets/maestra_list_item_card.dart';
 import 'package:flutter_example/view_model/view_model.dart';
-import 'package:flutter_example/models/mindbox_remote_message.dart';
+import 'package:flutter_example/models/maestra_remote_message.dart';
 import 'package:flutter_example/models/payload.dart';
 import 'package:flutter_example/view/main_page/widgets/buttons_block/button_nc.dart';
 import 'package:flutter_example/view/managers/push_item_manager.dart';
@@ -21,7 +21,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen>
     with WidgetsBindingObserver {
   final ItemsManager itemsManager = ItemsManager();
   static const EventChannel eventChannel =
-      EventChannel('cloud.mindbox.flutter_example.notifications');
+      EventChannel('io.maestra.example.flutter.notifications');
   StreamSubscription? _subscription;
 
   @override
@@ -65,7 +65,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen>
   }
 
   // send info about click on push in notification center
-  void onItemClick(BuildContext context, MindboxRemoteMessage item) {
+  void onItemClick(BuildContext context, MaestraRemoteMessage item) {
     final Payload? payload = item.getPayloadObject();
     if (payload != null) {
       ViewModel.asyncOperationNCPushOpen(payload.pushName, payload.pushDate);
@@ -87,14 +87,14 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen>
           child: Column(
             children: [
               Expanded(
-                child: ValueListenableBuilder<List<MindboxRemoteMessage>>(
+                child: ValueListenableBuilder<List<MaestraRemoteMessage>>(
                   valueListenable: itemsManager.itemsNotifier,
                   builder: (context, items, child) {
                     return ListView.builder(
                       itemCount: items.length,
                       itemBuilder: (context, index) {
                         final int reverseIndex = items.length - 1 - index;
-                        return MindboxRemoteMessageCard(
+                        return MaestraRemoteMessageCard(
                           item: items[reverseIndex],
                           onItemClick: (item) => onItemClick(context, item),
                         );

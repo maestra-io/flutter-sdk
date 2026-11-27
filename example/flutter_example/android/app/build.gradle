@@ -24,7 +24,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "cloud.mindbox.flutter_example"
+    namespace "io.maestra.example.flutter"
     compileSdk flutter.compileSdkVersion
     ndkVersion "26.1.10909125"
 
@@ -74,7 +74,7 @@ flutter {
 dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
     //https://developers.maestra.io/docs/android-push-notification-setup-firebase
-    implementation "cloud.mindbox:mindbox-firebase"
+    implementation "io.maestra:maestra-firebase"
     implementation platform('com.google.firebase:firebase-bom:32.8.1')
     implementation 'com.google.firebase:firebase-messaging:23.4.1'
 

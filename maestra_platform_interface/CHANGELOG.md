@@ -1,0 +1,8 @@
+## 3.0.0
+
+* The package is published as `maestra_platform_interface`: `MaestraPlatform`, `MaestraMethodHandler`, `MaestraError` and its subclasses.
+* Backend errors of `executeSyncOperation` are read from the native `MaestraError` type.
+
+## 2.16.0
+
+* Initial release of the Maestra SDK, based on version 2.16.0.

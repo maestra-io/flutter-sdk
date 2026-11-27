@@ -8,7 +8,14 @@ These instructions will help you integrate the Maestra SDK into your Flutter app
 
 ### Installation
 
-Coming soon.
+Add the `maestra` package to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  maestra: ^3.0.0
+```
+
+On iOS the plugin requires iOS 15.0 or later.
 
 ### Initialization
 
@@ -22,6 +29,8 @@ Learn how to send events to Maestra. Create a new Operation class object and set
 
 Maestra SDK helps handle push notifications. Configuration and usage instructions can be found in the SDK documentation [here](https://developers.maestra.io/docs/android-push-notification-setup-firebase) and [here](https://developers.maestra.io/docs/copy-of-initializing-the-sdk).
 
+On Android the SDK delivers push notifications through Firebase Cloud Messaging only.
+
 ### iOS UISceneDelegate migration
 
 If your iOS app declares `UIApplicationSceneManifest` in `Info.plist`
@@ -34,10 +43,14 @@ flow don't need any code changes.
 
 ### iOS Swift Package Manager
 
-The plugin supports Swift Package Manager alongside CocoaPods. In SPM mode the
-main app gets the `Mindbox` iOS SDK automatically; notification extensions need a one-time
-Xcode wiring step. See [SPM_MIGRATION.md](SPM_MIGRATION.md). CocoaPods users
-need no changes.
+Swift Package Manager is the primary way the plugin gets the Maestra iOS SDK. In
+SPM mode the main app gets the `Maestra` iOS SDK automatically; notification
+extensions need a one-time Xcode wiring step. See [SPM_MIGRATION.md](SPM_MIGRATION.md).
+
+The plugin also ships a podspec pinned to the `Maestra` and `MaestraNotifications`
+pods 3.0.0. The CocoaPods trunk becomes read-only on 2 December 2026, so the
+CocoaPods path will not get native SDK updates past 3.0.0; use Swift Package
+Manager to receive them.
 
 ## Troubleshooting
 

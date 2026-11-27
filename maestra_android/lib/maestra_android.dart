@@ -1,0 +1,1 @@
+export 'src/maestra_android_platform.dart';

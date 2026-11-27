@@ -1,7 +1,7 @@
 import UIKit
 import Flutter
-import mindbox_ios
-import Mindbox
+import maestra_ios
+import Maestra
 import UserNotifications
 
 // Example AppDelegate migrated to UISceneDelegate. Requires Flutter >= 3.41.
@@ -19,11 +19,11 @@ import UserNotifications
         UNUserNotificationCenter.current().delegate = self
 
         // tracking sources of referrals to the application via push notifications
-        Mindbox.shared.track(.launch(launchOptions))
+        Maestra.shared.track(.launch(launchOptions))
 
         // registering background tasks for iOS above 13
         if #available(iOS 13.0, *) {
-            Mindbox.shared.registerBGTasks()
+            Maestra.shared.registerBGTasks()
         } else {
             UIApplication.shared.setMinimumBackgroundFetchInterval(UIApplication.backgroundFetchIntervalMinimum)
         }
@@ -36,7 +36,7 @@ import UserNotifications
         GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
         let eventChannel = FlutterEventChannel(
-            name: "cloud.mindbox.flutter_example.notifications",
+            name: "io.maestra.example.flutter.notifications",
             binaryMessenger: engineBridge.applicationRegistrar.messenger()
         )
         eventChannel.setStreamHandler(self)
@@ -46,7 +46,7 @@ import UserNotifications
         _ application: UIApplication,
         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
             // Transfer to SDK APNs token
-            Mindbox.shared.apnsTokenUpdate(deviceToken: deviceToken)
+            Maestra.shared.apnsTokenUpdate(deviceToken: deviceToken)
         }
 
     override func application(
@@ -56,7 +56,7 @@ import UserNotifications
       ) -> Bool {
         // Universal link in cold-start (AppDelegate-only flow).
         // Under UISceneDelegate this method is not invoked — see SceneDelegate.swift.
-        Mindbox.shared.track(.universalLink(userActivity))
+        Maestra.shared.track(.universalLink(userActivity))
         return super.application(application, continue: userActivity, restorationHandler:
         restorationHandler)
       }
@@ -65,7 +65,7 @@ import UserNotifications
     override func application(
         _ application: UIApplication,
         performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-            Mindbox.shared.application(application, performFetchWithCompletionHandler: completionHandler)
+            Maestra.shared.application(application, performFetchWithCompletionHandler: completionHandler)
         }
 
 
@@ -81,10 +81,10 @@ import UserNotifications
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         // Send click to Maestra
-        Mindbox.shared.pushClicked(response: response)
+        Maestra.shared.pushClicked(response: response)
 
         // Sending the fact that the application was opened when switching to push notification
-        Mindbox.shared.track(.push(response))
+        Maestra.shared.track(.push(response))
         completionHandler()
         super.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)
     }
@@ -128,10 +128,10 @@ extension AppDelegate: FlutterStreamHandler {
 //         registerForRemoteNotifications()
 //
 //         // Tracks the source that opened the app (push, universal link, etc.).
-//         Mindbox.shared.track(.launch(launchOptions))
+//         Maestra.shared.track(.launch(launchOptions))
 //
 //         if #available(iOS 13.0, *) {
-//             Mindbox.shared.registerBGTasks()
+//             Maestra.shared.registerBGTasks()
 //         } else {
 //             UIApplication.shared.setMinimumBackgroundFetchInterval(UIApplication.backgroundFetchIntervalMinimum)
 //         }
@@ -140,7 +140,7 @@ extension AppDelegate: FlutterStreamHandler {
 //         // ready by this point — plugin and channel setup happen here.
 //         let controller = window?.rootViewController as! FlutterViewController
 //         let eventChannel = FlutterEventChannel(
-//             name: "cloud.mindbox.flutter_example.notifications",
+//             name: "io.maestra.example.flutter.notifications",
 //             binaryMessenger: controller.binaryMessenger
 //         )
 //         eventChannel.setStreamHandler(self)
@@ -157,7 +157,7 @@ extension AppDelegate: FlutterStreamHandler {
 //         // Under AppDelegate-only flow universal links arrive here.
 //         // After scene migration this method is not invoked — the event
 //         // is handled by `SceneDelegate.scene(_:continue:)` instead.
-//         Mindbox.shared.track(.universalLink(userActivity))
+//         Maestra.shared.track(.universalLink(userActivity))
 //         return super.application(application, continue: userActivity, restorationHandler: restorationHandler)
 //     }
 //
@@ -170,7 +170,7 @@ extension AppDelegate: FlutterStreamHandler {
 //                 if let error = error {
 //                     print("NotificationsRequestAuthorization failed: \(error.localizedDescription)")
 //                 }
-//                 Mindbox.shared.notificationsRequestAuthorization(granted: granted)
+//                 Maestra.shared.notificationsRequestAuthorization(granted: granted)
 //             }
 //         }
 //     }

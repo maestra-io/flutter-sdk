@@ -152,34 +152,34 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.18.0"
-  mindbox:
+  maestra:
     dependency: "direct main"
     description:
-      path: "../../mindbox"
+      path: "../../maestra"
       relative: true
     source: path
-    version: "2.15.2"
-  mindbox_android:
+    version: "3.0.0"
+  maestra_android:
     dependency: "direct overridden"
     description:
-      path: "../../mindbox_android"
+      path: "../../maestra_android"
       relative: true
     source: path
-    version: "2.15.2"
-  mindbox_ios:
+    version: "3.0.0"
+  maestra_ios:
     dependency: "direct overridden"
     description:
-      path: "../../mindbox_ios"
+      path: "../../maestra_ios"
       relative: true
     source: path
-    version: "2.15.2"
-  mindbox_platform_interface:
+    version: "3.0.0"
+  maestra_platform_interface:
     dependency: "direct overridden"
     description:
-      path: "../../mindbox_platform_interface"
+      path: "../../maestra_platform_interface"
       relative: true
     source: path
-    version: "2.15.2"
+    version: "3.0.0"
   path:
     dependency: transitive
     description:

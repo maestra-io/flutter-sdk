@@ -2,16 +2,16 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preference_app_group/shared_preference_app_group.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_example/models/mindbox_remote_message.dart';
+import 'package:flutter_example/models/maestra_remote_message.dart';
 import 'dart:io';
 
 typedef ItemsChangedCallback = void Function();
 
 class ItemsManager {
 
-  ItemsManager() : itemsNotifier = ValueNotifier<List<MindboxRemoteMessage>>([
+  ItemsManager() : itemsNotifier = ValueNotifier<List<MaestraRemoteMessage>>([
     // stub push for show them in notification centre
-    MindboxRemoteMessage(
+    MaestraRemoteMessage(
       uniqueKey: 'exampleUniqueKey1',
       title: 'Example Title 1',
       description: 'This is an example description for remote message 1.',
@@ -21,7 +21,7 @@ class ItemsManager {
       pushActions: [],
       payload: '{"pushName":"Push name 1","pushDate":"Push date 1"}',
     ),
-    MindboxRemoteMessage(
+    MaestraRemoteMessage(
       uniqueKey: 'exampleUniqueKey2',
       title: 'Example Title 2',
       description: 'This is an example description for remote message 2.',
@@ -31,7 +31,7 @@ class ItemsManager {
       pushActions: [],
       payload: '{"pushName":"Push name 2","pushDate":"Push date 2"}',
     ),
-    MindboxRemoteMessage(
+    MaestraRemoteMessage(
       uniqueKey: 'exampleUniqueKey3',
       title: 'Example Title 3',
       description: 'This is an example description for remote message 3.',
@@ -47,8 +47,8 @@ class ItemsManager {
     }
   }
   static const int removeStartIndex = 3;
-  static const appGroupID = 'group.cloud.Mindbox.io.maestra.example.Flutter';
-  ValueNotifier<List<MindboxRemoteMessage>> itemsNotifier;
+  static const appGroupID = 'group.io.maestra.io.maestra.example.flutter';
+  ValueNotifier<List<MaestraRemoteMessage>> itemsNotifier;
 
 
   Future<void> loadItemsFromPreferences() async {
@@ -65,8 +65,8 @@ class ItemsManager {
     if (storedItemsJson != null) {
       final List<dynamic> storedItems = jsonDecode(storedItemsJson);
       for (String item in storedItems) {
-        final MindboxRemoteMessage message =
-        MindboxRemoteMessage.fromJson(jsonDecode(item));
+        final MaestraRemoteMessage message =
+        MaestraRemoteMessage.fromJson(jsonDecode(item));
         if (!_containsItem(message)) {
           itemsNotifier.value = List.from(itemsNotifier.value)
             ..add(message);
@@ -75,7 +75,7 @@ class ItemsManager {
     }
   }
 
-  bool _containsItem(MindboxRemoteMessage item) {
+  bool _containsItem(MaestraRemoteMessage item) {
     return itemsNotifier.value.any((existingItem) =>
     existingItem.uniqueKey == item.uniqueKey);
   }

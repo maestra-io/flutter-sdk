@@ -1,10 +1,10 @@
-import 'package:mindbox/mindbox.dart';
+import 'package:maestra/maestra.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class ViewModel {
   //https://developers.maestra.io/docs/flutter-sdk-methods
   static void syncOperation() {
-    Mindbox.instance.executeSyncOperation(
+    Maestra.instance.executeSyncOperation(
       operationSystemName: 'APIMethodForReleaseExampleIos',
       operationBody: {
         "viewProduct": {
@@ -19,7 +19,7 @@ class ViewModel {
   }
 
   static void asyncOperation() {
-    Mindbox.instance.executeAsyncOperation(
+    Maestra.instance.executeAsyncOperation(
         operationSystemName: "APIMethodForReleaseExampleIos",
         operationBody: {
           "viewProduct": {
@@ -32,31 +32,31 @@ class ViewModel {
 
   //used for send action "notification center was opened"
   static void asyncOperationNCOpen() {
-    Mindbox.instance.executeAsyncOperation(
+    Maestra.instance.executeAsyncOperation(
         operationSystemName: "mobileapp.NCOpen", operationBody: {});
   }
 
   //used for send action "click on push from notification center"
   static void asyncOperationNCPushOpen(String pushName, String pushDate) {
-    Mindbox.instance.executeAsyncOperation(
+    Maestra.instance.executeAsyncOperation(
         operationSystemName: "mobileapp.NCPushOpen",
         operationBody: getPushOpenOperationBody(pushName, pushDate));
   }
 
   static void getSDKVersion(void Function(String) completion) {
-    Mindbox.instance.nativeSdkVersion.then((value) {
+    Maestra.instance.nativeSdkVersion.then((value) {
       completion(value);
     });
   }
 
   static void getToken(void Function(String) completion) {
-    Mindbox.instance.getToken((value) {
+    Maestra.instance.getToken((value) {
       completion(value);
     });
   }
 
   static void getDeviceUUID(void Function(String) completion) {
-    Mindbox.instance.getDeviceUUID((value) {
+    Maestra.instance.getDeviceUUID((value) {
       print(value);
       completion(value);
     });
@@ -67,7 +67,7 @@ class ViewModel {
     if (!status.isGranted) {
       status = await Permission.notification.request();
       print("Permission status: $status");
-      Mindbox.instance.refreshNotificationPermissionStatus();
+      Maestra.instance.refreshNotificationPermissionStatus();
     }
   }
 
@@ -77,7 +77,7 @@ class ViewModel {
       case ChooseInappCallback.defaultInAppCallback:
         break;
       case ChooseInappCallback.customInAppCallback:
-        Mindbox.instance.registerInAppCallback(callbacks: [
+        Maestra.instance.registerInAppCallback(callbacks: [
           CustomInAppCallback((id, redirectUrl, payload) {
             print("On click");
             print(id);
@@ -89,12 +89,12 @@ class ViewModel {
           })
         ]);
       case ChooseInappCallback.urlInAppCallback:
-        Mindbox.instance.registerInAppCallback(callbacks: [UrlInAppCallback()]);
+        Maestra.instance.registerInAppCallback(callbacks: [UrlInAppCallback()]);
       case ChooseInappCallback.copyPayloadInAppCallback:
-        Mindbox.instance
+        Maestra.instance
             .registerInAppCallback(callbacks: [CopyPayloadInAppCallback()]);
       case ChooseInappCallback.emptyInAppCallback:
-        Mindbox.instance
+        Maestra.instance
             .registerInAppCallback(callbacks: [EmptyInAppCallback()]);
     }
   }
