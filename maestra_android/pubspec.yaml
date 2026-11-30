@@ -1,0 +1,32 @@
+name: maestra_android
+description: The implementation of 'maestra' plugin for the Android platform.
+version: 3.0.0
+homepage: https://github.com/maestra-io/flutter-sdk
+repository: https://github.com/maestra-io/flutter-sdk/tree/main/maestra_android
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+flutter:
+  plugin:
+    implements: maestra
+    platforms:
+      android:
+        package: io.maestra.maestra_android
+        pluginClass: MaestraAndroidPlugin
+
+dependencies:
+  flutter:
+    sdk: flutter
+  maestra_platform_interface: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.1
+
+analyzer:
+  exclude: ['**_test.dart'] 
+
+

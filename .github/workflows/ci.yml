@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [maestra, maestra_android, maestra_ios, maestra_platform_interface]
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Not subosito/flutter-action: it uses actions/cache by tag, and the org only allows SHA-pinned actions.
+      - name: Install Flutter
+        working-directory: ${{ runner.temp }}
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.1 https://github.com/flutter/flutter.git
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # The packages depend on each other at ^3.0.0, which is not on pub.dev until release.
+      - name: Resolve sibling packages from the checkout
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          echo "dependency_overrides:" > pubspec_overrides.yaml
+          for dep in maestra_android maestra_ios maestra_platform_interface; do
+            if [ "$dep" != "$PACKAGE" ]; then
+              echo "  $dep: {path: ../$dep}" >> pubspec_overrides.yaml
+            fi
+          done
+      # Runs before `pub get`: Flutter adds build/platform excludes to analysis_options.yaml
+      # on resolution, and the dry-run fails on a modified checked-in file.
+      - run: flutter pub publish --dry-run
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
