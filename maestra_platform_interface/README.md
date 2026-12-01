@@ -2,4 +2,4 @@
 
 Maestra platform interface for the [`maestra`][1] plugin.
 
-[1]: ../maestra
+[1]: https://pub.dev/packages/maestra
