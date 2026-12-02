@@ -6,7 +6,6 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        mavenLocal()
     }
 
     dependencies {
@@ -72,6 +71,6 @@ if (builtInKotlin) {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    api 'io.maestra:mobile-sdk:3.0.0'
-    compileOnly 'io.maestra:maestra-common:3.0.0'
+    api 'io.maestra:mobile-sdk:3.0.1'
+    compileOnly 'io.maestra:maestra-common:3.0.1'
 }
