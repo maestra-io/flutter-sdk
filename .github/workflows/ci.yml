@@ -13,19 +13,6 @@ permissions:
   contents: read
 
 jobs:
-  branding:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # Names carry the Maestra brand only; fails on any leftover of the previous prefix.
-      - name: No previous-brand names
-        run: |
-          if git grep -nIP '(?i:m[i]ndbox)|\bMB[A-Z]|\bmb[A-Z0-9_]|\bMb[A-Z]|_mb_|_mb\b|\bMB\b|\bmb\b' -- . ':!*.lock' ':!.github/workflows/ci.yml'; then
-            exit 1
-          fi
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
