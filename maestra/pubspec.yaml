@@ -1,0 +1,35 @@
+name: maestra
+description: Flutter Maestra SDK. Plugin wrapper over of Maestra iOS/Android SDK.
+version: 4.0.0
+homepage: https://github.com/maestra-io/flutter-sdk
+repository: https://github.com/maestra-io/flutter-sdk/tree/main/maestra
+documentation: https://developers.maestra.io/docs/flutter-sdk
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        default_package: maestra_android
+      ios:
+        default_package: maestra_ios
+
+dependencies:
+  flutter:
+    sdk: flutter
+  maestra_android: ^4.0.0
+  maestra_ios: ^4.0.0
+  maestra_platform_interface: ^4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.1
+
+analyzer:
+  exclude: ['**_test.dart'] 
+
+
