@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_example/assets/MBColors.dart';
+import 'package:flutter_example/assets/maestra_colors.dart';
 
 class ButtonsBlockLine extends StatelessWidget {
   const ButtonsBlockLine({
@@ -19,14 +19,14 @@ class ButtonsBlockLine extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            color: MBColors.textColor,
+            color: MaestraColors.textColor,
           ),
         ),
         Material(
           color: Colors.transparent,
           child: Ink(
             decoration: BoxDecoration(
-              color: MBColors.buttonColor,
+              color: MaestraColors.buttonColor,
               borderRadius: BorderRadius.circular(10),
             ),
             child: InkResponse(
@@ -42,7 +42,7 @@ class ButtonsBlockLine extends StatelessWidget {
                   child: Text(
                     'Show In-App',
                     style: TextStyle(
-                      color: MBColors.buttonTextColor,
+                      color: MaestraColors.buttonTextColor,
                     ),
                   ),
                 ),

@@ -41,7 +41,7 @@ dependency_overrides:
  ```
  flutter pub get
  ```
-4. The example gets the Maestra iOS SDK through Swift Package Manager (see [SPM_MIGRATION.md](../../SPM_MIGRATION.md)); no CocoaPods setup is needed.
+4. The example gets the Maestra Platform iOS SDK through Swift Package Manager (see [IOS_SETUP.md](../../IOS_SETUP.md)); its notification extensions link the `MaestraNotificationsService` and `MaestraNotificationsContent` products. No CocoaPods setup is needed.
 5. Open `ios/Runner.xcworkspace` and launch the app.
 
 Now you can test in-apps on the simulator.

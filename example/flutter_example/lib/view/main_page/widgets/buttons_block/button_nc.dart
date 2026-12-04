@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_example/assets/MBColors.dart';
+import 'package:flutter_example/assets/maestra_colors.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
@@ -20,7 +20,7 @@ class CustomButton extends StatelessWidget {
         color: Colors.transparent,
         child: Ink(
           decoration: BoxDecoration(
-            color: MBColors.buttonColor,
+            color: MaestraColors.buttonColor,
             borderRadius: BorderRadius.circular(20),
           ),
           child: InkResponse(
@@ -31,7 +31,7 @@ class CustomButton extends StatelessWidget {
               child: Text(
                 title,
                 style: const TextStyle(
-                  color: MBColors.buttonTextColor,
+                  color: MaestraColors.buttonTextColor,
                   fontSize: 18,
                 ),
               ),

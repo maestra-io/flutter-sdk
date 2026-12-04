@@ -77,28 +77,25 @@ assert_pin() { # <file> <grep-ERE>
 android_gradle="maestra_android/android/build.gradle"
 # Every io.maestra artifact in this file ships from the same native release, so they all
 # take the same version — the ones named today and any added after this was written.
-sed -i '' -E "s/(cloud\.maestra:[a-z0-9-]+:)[^']*'/\1$android_sdk_version'/" $android_gradle
+sed -i '' -E "s/(io\.maestra:[a-z0-9-]+:)[^']*'/\1$android_sdk_version'/" $android_gradle
 
 echo "Bump $android_gradle to $android_sdk_version"
 
-assert_pin $android_gradle "cloud\.maestra:mobile-sdk:$android_sdk_version'"
-assert_pin $android_gradle "cloud\.maestra:maestra-common:$android_sdk_version'"
-stale_pins=$(grep -nE "cloud\.maestra:[a-z0-9-]+:" $android_gradle | grep -v ":$android_sdk_version'" || true)
+assert_pin $android_gradle "io\.maestra:mobile-sdk:$android_sdk_version'"
+assert_pin $android_gradle "io\.maestra:maestra-common:$android_sdk_version'"
+stale_pins=$(grep -nE "io\.maestra:[a-z0-9-]+:" $android_gradle | grep -v ":$android_sdk_version'" || true)
 if [ -n "$stale_pins" ]; then
   echo "ERROR: $android_gradle still pins Maestra artifacts to another version:"
   echo "$stale_pins"
   exit 1
 fi
 
-# maestra_ios.podspec is not bumped: the CocoaPods trunk becomes read-only on 2 December 2026,
-# so its Maestra pods stay at 3.0.0 and only the SPM manifest below follows the native release.
-
-# Same pin in the SPM manifest. Address (/maestra-io\/ios-sdk/) limits the
-# substitution to the line that references the native SDK package, so unrelated
-# `exact:` pins stay untouched if more dependencies are added later.
+# The iOS SDK ships through Swift Package Manager only, so the SPM manifest is the only iOS pin.
+# Address (/maestra-io\/ios-sdk/) limits the substitution to the line that references the
+# native SDK package, so unrelated `from:` requirements stay untouched if more are added later.
 ios_package_swift="maestra_ios/ios/maestra_ios/Package.swift"
-sed -i '' "/maestra-io\/ios-sdk/ s/exact: \"[^\"]*\"/exact: \"$ios_sdk_version\"/" $ios_package_swift
-assert_pin "$ios_package_swift" "exact: *\"$ios_sdk_version\""
+sed -i '' "/maestra-io\/ios-sdk/ s/from: \"[^\"]*\"/from: \"$ios_sdk_version\"/" $ios_package_swift
+assert_pin "$ios_package_swift" "from: *\"$ios_sdk_version\""
 
 echo "Bump $ios_package_swift to $ios_sdk_version"
 
