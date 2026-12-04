@@ -1,3 +1,7 @@
+## 4.0.0
+
+* Version aligned with the other Maestra Platform mobile SDKs; no API changes.
+
 ## 3.0.0
 
 * The package is published as `maestra_platform_interface`: `MaestraPlatform`, `MaestraMethodHandler`, `MaestraError` and its subclasses.

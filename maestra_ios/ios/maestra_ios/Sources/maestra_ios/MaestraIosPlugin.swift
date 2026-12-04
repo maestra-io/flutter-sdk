@@ -89,7 +89,7 @@ public class MaestraIosPlugin: NSObject, FlutterPlugin {
                 let operationsDomainRaw = args["operationsDomain"] as? String ?? ""
                 let operationsDomain = operationsDomainRaw.isEmpty ? nil : operationsDomainRaw
                 do{
-                    let config = try MBConfiguration(endpoint: endpoint, domain: domain, operationsDomain: operationsDomain, previousInstallationId: prevId, previousDeviceUUID: prevUuid, subscribeCustomerIfCreated: subscribeIfCreated, shouldCreateCustomer: shouldCreateCustomer)
+                    let config = try MaestraConfiguration(endpoint: endpoint, domain: domain, operationsDomain: operationsDomain, previousInstallationId: prevId, previousDeviceUUID: prevUuid, subscribeCustomerIfCreated: subscribeIfCreated, shouldCreateCustomer: shouldCreateCustomer)
                     Maestra.shared.initialization(configuration: config)
                     result("initialized")
                 }catch let error {

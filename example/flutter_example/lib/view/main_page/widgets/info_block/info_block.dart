@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_example/assets/MBColors.dart';
+import 'package:flutter_example/assets/maestra_colors.dart';
 import 'package:flutter_example/view/main_page/widgets/info_block/ingo_block_line.dart';
 import 'package:flutter_example/view_model/view_model.dart';
 
@@ -52,7 +52,7 @@ class _InfoBlockState extends State<InfoBlock> {
           height: 190,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: MBColors.blockBackgroundColor,
+            color: MaestraColors.blockBackgroundColor,
           ),
           child: Padding(
             padding: const EdgeInsets.all(15.0),
@@ -64,19 +64,19 @@ class _InfoBlockState extends State<InfoBlock> {
                   children: [
                     Text(
                       'Data from SDK:',
-                      style: TextStyle(color: MBColors.textColor, fontSize: 16),
+                      style: TextStyle(color: MaestraColors.textColor, fontSize: 16),
                     ),
                   ],
                 ),
                 const SizedBox(height: 3),
                 InfoBlockLine(title: 'SDK version', data: sdkVerson),
                 const Divider(
-                  color: MBColors.deviderColor,
+                  color: MaestraColors.deviderColor,
                 ),
                 const SizedBox(height: 3),
                 InfoBlockLine(title: tokenLabel, data: token),
                 const Divider(
-                  color: MBColors.deviderColor,
+                  color: MaestraColors.deviderColor,
                 ),
                 InfoBlockLine(title: 'Device UUID', data: deviceUUID),
               ],

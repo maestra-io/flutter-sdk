@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_example/assets/MBColors.dart';
+import 'package:flutter_example/assets/maestra_colors.dart';
 import 'package:flutter_example/view/notification_center_page/widgets/maestra_list_item_card.dart';
 import 'package:flutter_example/view_model/view_model.dart';
 import 'package:flutter_example/models/maestra_remote_message.dart';
@@ -78,10 +78,10 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen>
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: MBColors.backgroundColor,
+        backgroundColor: MaestraColors.backgroundColor,
         appBar: AppBar(
           title: const Text('Notification Center'),
-          backgroundColor: MBColors.blockBackgroundColor,
+          backgroundColor: MaestraColors.blockBackgroundColor,
         ),
         body: SafeArea(
           child: Column(

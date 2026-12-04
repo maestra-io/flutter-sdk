@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:flutter_example/assets/MBColors.dart';
+import 'package:flutter_example/assets/maestra_colors.dart';
 import 'package:flutter_example/view/main_page/widgets/buttons_block/buttons_block.dart';
 import 'package:flutter_example/view/main_page/widgets/info_block/info_block.dart';
 import 'package:flutter_example/view/main_page/widgets/buttons_block/button_nc.dart';
@@ -68,7 +68,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: MBColors.backgroundColor,
+        backgroundColor: MaestraColors.backgroundColor,
         body: SafeArea(
             child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

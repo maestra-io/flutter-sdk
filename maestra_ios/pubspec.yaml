@@ -1,12 +1,12 @@
 name: maestra_ios
 description: The implementation of 'maestra' plugin for the iOS platform.
-version: 3.0.0
+version: 4.0.0
 homepage: https://github.com/maestra-io/flutter-sdk
 repository: https://github.com/maestra-io/flutter-sdk/tree/main/maestra_ios
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.10.0"
+  flutter: ">=3.29.0"
 
 flutter:
   plugin:
@@ -18,7 +18,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  maestra_platform_interface: ^3.0.0
+  maestra_platform_interface: ^4.0.0
 
 dev_dependencies:
   flutter_test:

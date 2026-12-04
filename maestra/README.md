@@ -1,4 +1,4 @@
-# Maestra SDK for Flutter
+# Maestra Platform SDK for Flutter
 
 The Maestra SDK allows you to integrate mobile push-notifications, in-app messages and client events into your Flutter projects.
 
@@ -6,16 +6,41 @@ The Maestra SDK allows you to integrate mobile push-notifications, in-app messag
 
 These instructions will help you integrate the Maestra SDK into your Flutter app.
 
+### Requirements
+
+- Flutter 3.29 or later.
+- iOS 15.0 or later, with Swift Package Manager enabled in Flutter (the
+  default since Flutter 3.44). The Maestra Platform iOS SDK is distributed
+  through Swift Package Manager only; see [iOS setup](https://github.com/maestra-io/flutter-sdk/blob/main/IOS_SETUP.md).
+- Android `minSdkVersion` 23 or later.
+
 ### Installation
 
 Add the `maestra` package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  maestra: ^3.0.0
+  maestra: ^4.0.0
 ```
 
-On iOS the plugin requires iOS 15.0 or later.
+iOS: the plugin pulls the [Maestra Platform iOS SDK](https://github.com/maestra-io/ios-sdk)
+4.x into `Runner` through Swift Package Manager; there are no Maestra pods to
+add. Notification extensions link the `MaestraNotificationsService` and
+`MaestraNotificationsContent` products of the same package. Follow
+[iOS setup](https://github.com/maestra-io/flutter-sdk/blob/main/IOS_SETUP.md) for the extensions, moving off the Maestra pods and
+keeping data from the SDK before the rename (`MaestraLegacyAppGroup`).
+
+Android: the native SDK (`io.maestra:mobile-sdk` 4.0.0) is resolved from Maven
+Central. If your app shipped the SDK from before the rename, declare the
+database name it used inside `<application>` of your `AndroidManifest.xml`, so
+the SDK moves the stored data over on the first launch (without the key no
+legacy data is looked up):
+
+```xml
+<meta-data
+    android:name="io.maestra.sdk.LEGACY_DATABASE_NAME"
+    android:value="YOUR_PREVIOUS_DATABASE_NAME" />
+```
 
 ### Initialization
 

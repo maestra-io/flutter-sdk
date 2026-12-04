@@ -1,4 +1,4 @@
-# Maestra SDK for Flutter
+# Maestra Platform SDK for Flutter
 
 The Maestra SDK allows you to integrate mobile push-notifications, in-app messages and client events into your Flutter projects.
 
@@ -6,16 +6,41 @@ The Maestra SDK allows you to integrate mobile push-notifications, in-app messag
 
 These instructions will help you integrate the Maestra SDK into your Flutter app.
 
+### Requirements
+
+- Flutter 3.29 or later.
+- iOS 15.0 or later, with Swift Package Manager enabled in Flutter (the
+  default since Flutter 3.44). The Maestra Platform iOS SDK is distributed
+  through Swift Package Manager only; see [iOS setup](IOS_SETUP.md).
+- Android `minSdkVersion` 23 or later.
+
 ### Installation
 
 Add the `maestra` package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  maestra: ^3.0.0
+  maestra: ^4.0.0
 ```
 
-On iOS the plugin requires iOS 15.0 or later.
+iOS: the plugin pulls the [Maestra Platform iOS SDK](https://github.com/maestra-io/ios-sdk)
+4.x into `Runner` through Swift Package Manager; there are no Maestra pods to
+add. Notification extensions link the `MaestraNotificationsService` and
+`MaestraNotificationsContent` products of the same package. Follow
+[iOS setup](IOS_SETUP.md) for the extensions, moving off the Maestra pods and
+keeping data from the SDK before the rename (`MaestraLegacyAppGroup`).
+
+Android: the native SDK (`io.maestra:mobile-sdk` 4.0.0) is resolved from Maven
+Central. If your app shipped the SDK from before the rename, declare the
+database name it used inside `<application>` of your `AndroidManifest.xml`, so
+the SDK moves the stored data over on the first launch (without the key no
+legacy data is looked up):
+
+```xml
+<meta-data
+    android:name="io.maestra.sdk.LEGACY_DATABASE_NAME"
+    android:value="YOUR_PREVIOUS_DATABASE_NAME" />
+```
 
 ### Initialization
 
@@ -40,17 +65,6 @@ and add a `SceneDelegate`. Apps that keep the legacy `AppDelegate`-only
 flow don't need any code changes.
 
 [flutter-uiscene]: https://docs.flutter.dev/release/breaking-changes/uiscenedelegate
-
-### iOS Swift Package Manager
-
-Swift Package Manager is the primary way the plugin gets the Maestra iOS SDK. In
-SPM mode the main app gets the `Maestra` iOS SDK automatically; notification
-extensions need a one-time Xcode wiring step. See [SPM_MIGRATION.md](SPM_MIGRATION.md).
-
-The plugin also ships a podspec pinned to the `Maestra` and `MaestraNotifications`
-pods 3.0.0. The CocoaPods trunk becomes read-only on 2 December 2026, so the
-CocoaPods path will not get native SDK updates past 3.0.0; use Swift Package
-Manager to receive them.
 
 ## Troubleshooting
 

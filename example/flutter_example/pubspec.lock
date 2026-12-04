@@ -158,28 +158,28 @@ packages:
       path: "../../maestra"
       relative: true
     source: path
-    version: "3.0.0"
+    version: "4.0.0"
   maestra_android:
     dependency: "direct overridden"
     description:
       path: "../../maestra_android"
       relative: true
     source: path
-    version: "3.0.0"
+    version: "4.0.0"
   maestra_ios:
     dependency: "direct overridden"
     description:
       path: "../../maestra_ios"
       relative: true
     source: path
-    version: "3.0.0"
+    version: "4.0.0"
   maestra_platform_interface:
     dependency: "direct overridden"
     description:
       path: "../../maestra_platform_interface"
       relative: true
     source: path
-    version: "3.0.0"
+    version: "4.0.0"
   path:
     dependency: transitive
     description:

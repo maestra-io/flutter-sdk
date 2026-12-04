@@ -15,7 +15,7 @@ manifest, `FlutterImplicitEngineDelegate` boilerplate, etc.) — follow them
 there and use this page for the Maestra-specific bits.
 
 If your `Info.plist` does **not** contain `UIApplicationSceneManifest`,
-nothing changes for you. The Maestra iOS SDK pod itself does not depend on
+nothing changes for you. The Maestra iOS SDK itself does not depend on
 any scene-specific Flutter API, so it keeps building and running on every
 Flutter version we supported before. You can update to the latest Maestra
 SDK without touching your code.

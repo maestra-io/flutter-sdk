@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-class MBColors {
+class MaestraColors {
   static const blockBackgroundColor = Color.fromARGB(255, 41, 43, 50);
   static const backgroundColor = Color.fromARGB(255, 16, 16, 16);
   static const deviderColor = Color.fromARGB(255, 74, 74, 74);
