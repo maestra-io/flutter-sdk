@@ -2,7 +2,7 @@
 
 * First public release on pub.dev. All Maestra Platform mobile SDKs share the 4.0.0 version line.
 * Built on the Maestra Platform native SDKs 4.0.0: `io.maestra:mobile-sdk` 4.0.0 on Android; the `https://github.com/maestra-io/ios-sdk` Swift package 4.x on iOS.
-* Breaking, iOS: the plugin is Swift Package Manager only. The `maestra_ios` podspec and the `Maestra`/`MaestraNotifications` pods are no longer used, and the Objective-C `MaestraFlutterAppDelegateObjc` is removed (use the Swift `MaestraFlutterAppDelegate`). Requires Flutter 3.29 or later with Swift Package Manager enabled (on by default since Flutter 3.44) and iOS 15.0 or later.
+* Breaking, iOS: the plugin is Swift Package Manager only. The `maestra_ios` podspec and the `Maestra`/`MaestraNotifications` pods are no longer used, and the Objective-C `MaestraFlutterAppDelegateObjc` is removed (use the Swift `MaestraFlutterAppDelegate`). Requires Flutter 3.27 or later with Swift Package Manager enabled (on by default since Flutter 3.44) and iOS 15.0 or later.
 * Breaking, iOS: notification extensions link the Swift package products `MaestraNotificationsService` and `MaestraNotificationsContent` instead of `pod 'MaestraNotifications'`.
 * Breaking, iOS: native SDK types carry the `Maestra` prefix (`MaestraConfiguration`, `MaestraPushNotification`, `MaestraSDKLogger` and the like). Update native code that uses them.
 * Breaking, Android: `minSdkVersion` 23 or later is required.

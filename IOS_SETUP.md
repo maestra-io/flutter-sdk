@@ -6,13 +6,13 @@ CocoaPods, so the plugin ships no podspec.
 
 ## Requirements
 
-- Flutter 3.29 or later with Swift Package Manager enabled. **Flutter 3.44+
+- Flutter 3.27 or later with Swift Package Manager enabled. **Flutter 3.44+
   enables it by default** ([flutter#184495][spm-pr]); on older releases run
   `flutter config --enable-swift-package-manager` or set
   `enable-swift-package-manager: true` under `flutter: config:` in
-  `pubspec.yaml` (Flutter 3.35+). With Swift Package Manager disabled the
-  build stops with "The following plugin(s) are only compatible with Swift
-  Package Manager: maestra_ios".
+  `pubspec.yaml` (Flutter 3.35+). With Swift Package Manager disabled,
+  `flutter pub get` and the iOS build stop with an error that `maestra_ios`
+  is only compatible with Swift Package Manager.
 - iOS 15.0 or later.
 
 The `Runner` target gets the `Maestra` library through the plugin

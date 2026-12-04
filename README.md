@@ -8,7 +8,7 @@ These instructions will help you integrate the Maestra SDK into your Flutter app
 
 ### Requirements
 
-- Flutter 3.29 or later.
+- Flutter 3.27 or later.
 - iOS 15.0 or later, with Swift Package Manager enabled in Flutter (the
   default since Flutter 3.44). The Maestra Platform iOS SDK is distributed
   through Swift Package Manager only; see [iOS setup](IOS_SETUP.md).

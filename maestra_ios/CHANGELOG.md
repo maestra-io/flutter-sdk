@@ -1,7 +1,7 @@
 ## 4.0.0
 
 * Upgrade native iOS SDK dependency to the `https://github.com/maestra-io/ios-sdk` Swift package 4.x (up to next major from 4.0.0).
-* Breaking: Swift Package Manager only. The podspec and the `Maestra`/`MaestraNotifications` pods are removed, together with the CocoaPods-only Objective-C `MaestraFlutterAppDelegateObjc`. Requires Flutter 3.29 or later with Swift Package Manager enabled (on by default since Flutter 3.44).
+* Breaking: Swift Package Manager only. The podspec and the `Maestra`/`MaestraNotifications` pods are removed, together with the CocoaPods-only Objective-C `MaestraFlutterAppDelegateObjc`. Requires Flutter 3.27 or later with Swift Package Manager enabled (on by default since Flutter 3.44).
 * iOS 15.0 or later is required.
 
 ## 3.0.0
