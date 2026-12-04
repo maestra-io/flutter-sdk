@@ -6,7 +6,7 @@ CocoaPods, so the plugin ships no podspec.
 
 ## Requirements
 
-- Flutter 3.27 or later with Swift Package Manager enabled. **Flutter 3.44+
+- Flutter 3.41 or later with Swift Package Manager enabled. **Flutter 3.44+
   enables it by default** ([flutter#184495][spm-pr]); on older releases run
   `flutter config --enable-swift-package-manager` or set
   `enable-swift-package-manager: true` under `flutter: config:` in
