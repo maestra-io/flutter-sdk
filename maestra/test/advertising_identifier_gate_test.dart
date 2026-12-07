@@ -65,4 +65,17 @@ void main() {
 
     expect(identifiersPassedToIosSdk, [null]);
   });
+
+  test(
+      'A malformed identifier set before init is ignored, so a held valid '
+      'IDFA still reaches the iOS SDK', () async {
+    final gate = AdvertisingIdentifierGate();
+
+    gate.setAdvertisingIdentifier(idfa);
+    gate.setAdvertisingIdentifier('invalid');
+    gate.init(disableTrackingIds: false);
+    await pumpEventQueue();
+
+    expect(identifiersPassedToIosSdk, [idfa]);
+  });
 }

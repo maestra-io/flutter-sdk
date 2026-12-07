@@ -23,7 +23,7 @@ uses both managers side by side.
 
 `Runner` project → **Package Dependencies** → **+** →
 `https://github.com/maestra-io/ios-sdk`, rule **Up to Next Major Version**
-from `4.0.0` (a range, not "Exact"). Add the products:
+from `4.1.0` (a range, not "Exact"). Add the products:
 
 | Product | Add to target |
 |---|---|
