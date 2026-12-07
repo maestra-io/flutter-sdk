@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:maestra_android/maestra_android.dart';
 import 'package:maestra_ios/maestra_ios.dart';
 import 'package:maestra_platform_interface/maestra_platform_interface.dart';
+import 'src/advertising_identifier_gate.dart';
 export 'package:maestra_platform_interface/maestra_platform_interface.dart'
     show
         Configuration,
@@ -28,6 +29,8 @@ class Maestra {
   Maestra._();
 
   static Maestra? _instance;
+
+  final _advertisingIdentifierGate = AdvertisingIdentifierGate();
 
   /// The instance of the [Maestra] to use.
   static Maestra get instance => _getOrCreateInstance();
@@ -58,6 +61,8 @@ class Maestra {
   /// You can call this method multiple times to set new configuration params.
   /// Read more about [Configuration] parameter.
   void init({required Configuration configuration}) {
+    _advertisingIdentifierGate.init(
+        disableTrackingIds: configuration.disableTrackingIds ?? false);
     MaestraPlatform.instance.init(configuration: configuration);
   }
 
@@ -168,6 +173,30 @@ class Maestra {
   /// ```
   void refreshNotificationPermissionStatus() {
     MaestraPlatform.instance.refreshNotificationPermissionStatus();
+  }
+
+  /// Passes the app's advertising identifier (IDFA) to Maestra Platform.
+  /// iOS only, does nothing on Android.
+  ///
+  /// By default the iOS SDK reads the IDFA itself when App Tracking
+  /// Transparency is authorized. Once this method has been called, the value
+  /// passed here replaces that read and is kept across launches until the
+  /// method is called again. `null`, an empty string or the all-zeros UUID
+  /// mean there is no IDFA. A value that is not a UUID is ignored.
+  ///
+  /// The IDFA seeds the device UUID when the installation is registered for
+  /// the first time, so call this method before [init] for the value to be
+  /// used then. A value set before [init] is held and passed on by [init]
+  /// once `disableTrackingIds` is known; with `disableTrackingIds` set to
+  /// `true` no IDFA is passed.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// Maestra.instance.setAdvertisingIdentifier(
+  ///     await AppTrackingTransparency.getAdvertisingIdentifier());
+  /// ```
+  void setAdvertisingIdentifier(String? identifier) {
+    _advertisingIdentifierGate.setAdvertisingIdentifier(identifier);
   }
 
   /// Writes a log message to the native Maestra SDK logging system.

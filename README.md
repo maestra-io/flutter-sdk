@@ -20,7 +20,7 @@ Add the `maestra` package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  maestra: ^4.0.0
+  maestra: ^4.1.0
 ```
 
 iOS: the plugin pulls the [Maestra Platform iOS SDK](https://github.com/maestra-io/ios-sdk)

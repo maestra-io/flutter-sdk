@@ -1,3 +1,7 @@
+## 4.1.0
+
+* Add `setAdvertisingIdentifier` to `MaestraPlatform` and `MaestraMethodHandler`.
+
 ## 4.0.0
 
 * Version aligned with the other Maestra Platform mobile SDKs; no API changes.
