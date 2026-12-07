@@ -1,3 +1,8 @@
+## 4.1.0
+
+* Add `Maestra.instance.setAdvertisingIdentifier` for passing the IDFA to the iOS SDK; it does nothing on Android. With `disableTrackingIds` set to `true`, no IDFA is passed and the one passed earlier is cleared.
+* Upgrade native iOS SDK dependency to the `https://github.com/maestra-io/ios-sdk` Swift package 4.1.0 or later (up to next major).
+
 ## 4.0.0
 
 * First public release on pub.dev. All Maestra Platform mobile SDKs share the 4.0.0 version line.

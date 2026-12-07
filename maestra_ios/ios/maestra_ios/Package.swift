@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "maestra-ios", targets: ["maestra_ios"])
     ],
     dependencies: [
-        .package(url: "https://github.com/maestra-io/ios-sdk", from: "4.0.0"),
+        .package(url: "https://github.com/maestra-io/ios-sdk", from: "4.1.0"),
     ],
     targets: [
         .target(

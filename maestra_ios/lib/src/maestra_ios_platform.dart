@@ -108,6 +108,11 @@ class MaestraIosPlatform extends MaestraPlatform {
     _methodHandler.refreshNotificationPermissionStatus();
   }
 
+  @override
+  void setAdvertisingIdentifier(String? identifier) {
+    _methodHandler.setAdvertisingIdentifier(identifier);
+  }
+
   /// Writes a log message to the native Maestra SDK logging system.
   @override
   void writeNativeLog({required String message, required LogLevel logLevel}) {

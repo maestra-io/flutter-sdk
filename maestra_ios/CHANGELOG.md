@@ -1,3 +1,8 @@
+## 4.1.0
+
+* Upgrade native iOS SDK dependency to the `https://github.com/maestra-io/ios-sdk` Swift package 4.1.0 or later (up to next major).
+* Implement `setAdvertisingIdentifier`: an empty value clears the IDFA, a value that is not a UUID is logged and ignored.
+
 ## 4.0.0
 
 * Upgrade native iOS SDK dependency to the `https://github.com/maestra-io/ios-sdk` Swift package 4.x (up to next major from 4.0.0).

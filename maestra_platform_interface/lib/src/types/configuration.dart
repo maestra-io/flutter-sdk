@@ -51,7 +51,10 @@ class Configuration {
   /// Turns off the collection of the device tracking identifier (GAID from
   /// Google Mobile Services) that the SDK otherwise reports to Maestra
   /// alongside application events.
-  /// Android only, ignored on iOS.
+  ///
+  /// On iOS, `true` makes the SDK use no IDFA: it neither reads one itself
+  /// nor takes the one passed to `Maestra.instance.setAdvertisingIdentifier`,
+  /// and the one passed earlier is cleared.
   ///
   /// Collection is on by default; pass `true` to stop it. This is the only
   /// supported way to opt out: removing the `AD_ID` permission from the
